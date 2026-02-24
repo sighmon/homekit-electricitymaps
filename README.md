@@ -9,7 +9,7 @@ It publishes:
 
 ## Dependencies
 
-- Go (1.22+ recommended)
+- Go (1.19+ recommended)
 - Electricity Maps API token
 - Home app for pairing the accessory
 
@@ -23,17 +23,17 @@ It publishes:
 
 ```bash
 go run homekit-electricitymaps.go \
-  --auth-token="<token>" \
-  --zone=AU-SA \
-  --interval=15m \
-  --port=1006
+  -auth-token="<token>" \
+  -zone=AU-SA \
+  -interval=15m \
+  -port=1006
 ```
 
 You can also set the token via env var:
 
 ```bash
 export ELECTRICITYMAPS_TOKEN="<token>"
-go run homekit-electricitymaps.go --zone=AU-SA
+go run homekit-electricitymaps.go -zone=AU-SA
 ```
 
 ## Prometheus metrics
@@ -48,14 +48,14 @@ All metrics include `zone` and `country_code` labels.
 
 ## Flags
 
-- `--api-url` (default `https://api.electricitymaps.com/v3/home-assistant`)
-- `--auth-token` API token (or use `ELECTRICITYMAPS_TOKEN`)
-- `--zone` zone to query, for example `AU-SA`
-- `--interval` polling interval (default `15m`)
-- `--port` exporter port (default `1006`)
-- `--pin` HomeKit pairing pin (default `00102003`)
-- `--http-timeout` request timeout (default `15s`)
-- `--dev` use generated sample data instead of API requests
+- `-api-url` (default `https://api.electricitymaps.com/v3/home-assistant`)
+- `-auth-token` API token (or use `ELECTRICITYMAPS_TOKEN`)
+- `-zone` zone to query, for example `AU-SA`
+- `-interval` polling interval (default `15m`)
+- `-port` exporter port (default `1006`)
+- `-pin` HomeKit pairing pin (default `00102003`)
+- `-http-timeout` request timeout (default `15s`)
+- `-dev` use generated sample data instead of API requests
 
 ## Systemd service
 
