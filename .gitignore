@@ -1,0 +1,7 @@
+homekit-electricitymaps
+ElectricityMaps
+.vscode
+*.code-workspace
+.envrc
+db
+

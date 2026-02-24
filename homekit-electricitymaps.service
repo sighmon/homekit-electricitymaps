@@ -1,0 +1,13 @@
+[Unit]
+Description=HomeKit Electricity Maps service
+After=network.target
+
+[Service]
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/dev/homekit-electricitymaps
+ExecStart=/home/pi/dev/homekit-electricitymaps/homekit-electricitymaps --zone=AU-SA --port=1006
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target
